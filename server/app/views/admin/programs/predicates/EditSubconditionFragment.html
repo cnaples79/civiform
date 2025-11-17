@@ -98,11 +98,13 @@
         th:replace="~{admin/programs/predicates/PredicateValuesInputFragment :: predicateValues(${model.selectedQuestionType}, ${model.valueOptions}, ${conditionId}, ${subconditionId}, ${model.hasSelectedQuestion})}"
       ></div>
       <div class="width-full display-inline-block">
-        <a
-          href="#"
+        <button
+          th:hx-post="${model.hxDeleteSubconditionEndpoint()}"
+          th:hx-target="${'#condition-' + model.conditionId + '-subconditionsList'}"
+          th:hx-vals='|{"conditionId": "${model.conditionId}", "subconditionId": "${model.subconditionId}"}|'
           class="usa-link usa-button usa-button--unstyled float-right text-secondary-dark"
           th:text="#{link.predicateDeleteSubcondition}"
-        ></a>
+        ></button>
       </div>
     </div>
   </div>

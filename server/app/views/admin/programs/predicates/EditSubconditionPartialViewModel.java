@@ -34,6 +34,12 @@ public record EditSubconditionPartialViewModel(
         .url();
   }
 
+  public String hxDeleteSubconditionEndpoint() {
+    return routes.AdminProgramBlockPredicatesController.hxDeleteSubcondition(
+            programId, blockId, predicateUseCase.name())
+        .url();
+  }
+
   public boolean hasSelectedQuestion() {
     return questionOptions.stream().anyMatch(OptionElement::selected);
   }
