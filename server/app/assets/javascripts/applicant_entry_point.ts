@@ -46,5 +46,7 @@ window.addEventListener('load', () => {
   // API docs are publicly visible, so we need the supporting scripts here.
   apiDocs.init()
   trustedIntermediary.init()
+
   SessionTimeoutHandler.init()
+  // console.log('hello')
 })

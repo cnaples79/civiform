@@ -20,23 +20,29 @@
 
   <title th:text="${pageTitle}"></title>
 
-  <link
-    th:href="${tailwindStylesheet}"
-    type="text/css"
-    rel="stylesheet"
-    th:nonce="${cspNonce}"
-  />
-  <link
-    th:href="${northStarStylesheet}"
-    type="text/css"
-    rel="stylesheet"
-    th:nonce="${cspNonce}"
-  />
-  <script
-    th:nonce="${cspNonce}"
-    th:src="${uswdsJsInit}"
-    type="text/javascript"
-  ></script>
+    <th:block th:if="${isViteEnabled}">
+      <script th:if="${viteClientUrl}"
+              type="module"
+              th:src="${viteClientUrl}"></script>
+    </th:block>
+
+    <link
+      th:href="${tailwindStylesheet}"
+      type="text/css"
+      rel="stylesheet"
+      th:nonce="${cspNonce}"
+    />
+    <link
+      th:href="${northStarStylesheet}"
+      type="text/css"
+      rel="stylesheet"
+      th:nonce="${cspNonce}"
+    />
+    <script
+      th:nonce="${cspNonce}"
+      th:src="${uswdsJsInit}"
+      type="text/javascript"
+    ></script>
 
   <style th:inline="css" th:nonce="${cspNonce}">
     :root {
@@ -50,7 +56,7 @@
   <script
     th:nonce="${cspNonce}"
     th:src="${applicantJsBundle}"
-    type="text/javascript"
+    type="module"
   ></script>
   <script
     th:nonce="${cspNonce}"

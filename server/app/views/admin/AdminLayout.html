@@ -35,10 +35,16 @@
     />
     <!--/* Scripts to be added before body content. Keep these to a minimum  */-->
     <script
-      th:each="script: ${layoutParams.headScripts()}"
+      th:each="script: ${layoutParams.nonModuleOnly()}"
       th:nonce="${templateGlobals.cspNonce()}"
       th:src="${script}"
       type="text/javascript"
+      defer
+    ></script>
+    <script
+      th:src="${layoutParams.moduleOnly()}"
+      th:nonce="${templateGlobals.cspNonce()}"
+      type="module"
     ></script>
   </head>
 

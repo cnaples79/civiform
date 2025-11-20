@@ -219,8 +219,8 @@ public final class HtmlBundle {
     ImmutableList<ScriptTag> scripts =
         ImmutableList.<ScriptTag>builder()
             .addAll(footerScripts)
-            .add(viewUtils.makeLocalJsTag(jsBundle.getJsPath()))
-            .add(viewUtils.makeLocalJsTag(USWDS_FILEPATH))
+//            .add(viewUtils.makeLocalJsModuleTag(jsBundle.getJsPath()))
+//            .add(viewUtils.makeLocalJsTag(USWDS_FILEPATH))
             .build();
     FooterTag footerTag = footer().with(footerContent).with(CspUtil.applyCsp(request, scripts));
 

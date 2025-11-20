@@ -29,6 +29,7 @@ import play.mvc.Http;
 import play.twirl.api.Content;
 import services.DeploymentType;
 import services.TranslationLocales;
+import services.ViteService;
 import services.settings.SettingsManifest;
 import views.BaseHtmlLayout;
 import views.HtmlBundle;
@@ -71,8 +72,9 @@ public final class AdminLayout extends BaseHtmlLayout {
       TranslationLocales translationLocales,
       DeploymentType deploymentType,
       AssetsFinder assetsFinder,
+      ViteService viteService,
       MessagesApi messagesApi) {
-    super(viewUtils, settingsManifest, deploymentType, assetsFinder);
+    super(viewUtils, settingsManifest, deploymentType, assetsFinder, viteService);
     this.activeNavPage = activeNavPage;
     this.translationLocales = checkNotNull(translationLocales);
     this.messagesApi = checkNotNull(messagesApi);

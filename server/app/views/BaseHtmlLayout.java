@@ -31,6 +31,7 @@ import play.mvc.Http;
 import play.twirl.api.Content;
 import services.DeploymentType;
 import services.MessageKey;
+import services.ViteService;
 import services.settings.SettingsManifest;
 import views.components.Icons;
 import views.components.SessionTimeoutModals;
@@ -47,6 +48,7 @@ import views.components.ToastMessage;
  */
 public class BaseHtmlLayout {
   private final String civiformImageTag;
+  private final ViteService viteService;
 
   private static final String CIVIFORM_TITLE = "CiviForm";
   private static final String TAILWIND_COMPILED_FILEPATH = "stylesheets/tailwind";
@@ -65,10 +67,11 @@ public class BaseHtmlLayout {
 
   @Inject
   public BaseHtmlLayout(
-      ViewUtils viewUtils,
-      SettingsManifest settingsManifest,
-      DeploymentType deploymentType,
-      AssetsFinder assetsFinder) {
+    ViewUtils viewUtils,
+    SettingsManifest settingsManifest,
+    DeploymentType deploymentType,
+    AssetsFinder assetsFinder,
+    ViteService viteService) {
     this.viewUtils = checkNotNull(viewUtils);
     this.settingsManifest = checkNotNull(settingsManifest);
     this.measurementId = settingsManifest.getMeasurementId();
@@ -78,6 +81,7 @@ public class BaseHtmlLayout {
     this.assetsFinder = checkNotNull(assetsFinder);
 
     civiformImageTag = settingsManifest.getCiviformImageTag().get();
+    this.viteService = checkNotNull(viteService);
   }
 
   /** Creates a new {@link HtmlBundle} with default css, scripts, and toast messages. */
@@ -129,13 +133,18 @@ public class BaseHtmlLayout {
       bundle.addToastMessages(privacyBanner);
     }
 
-    bundle.addHeadScripts(viewUtils.makeLocalJsTag(USWDS_INIT_FILEPATH));
+
+    if(viteService.isViteEnabled()) {
+      bundle.addHeadScripts(viewUtils.makeJsModuleTag(viteService.viteClientUrl()));
+    }
+
+    bundle.addHeadScripts(viewUtils.makeJsTag(viteService.jsUrl("uswds/uswds-init.min.js")));
 
     // Add default stylesheets.
-    bundle.addStylesheets(viewUtils.makeLocalCssTag(USWDS_STYLESHEET_FILEPATH));
-    bundle.addStylesheets(viewUtils.makeLocalCssTag(TAILWIND_COMPILED_FILEPATH));
+    bundle.addStylesheets(viewUtils.makeCssTag(viteService.cssUrl("uswds/styles.scss")));
+    bundle.addStylesheets(viewUtils.makeCssTag(viteService.path("stylesheets/tailwind.css")));
     if (settingsManifest.getMapQuestionEnabled(bundle.getRequest())) {
-      bundle.addStylesheets(viewUtils.makeLocalCssTag(MAPLIBRE_GL_STYLESHEET_FILEPATH));
+      bundle.addStylesheets(viewUtils.makeCssTag("maplibre-gl.css"));
     }
 
     // Add Google analytics scripts.
@@ -145,7 +154,10 @@ public class BaseHtmlLayout {
 
     // Add the favicon link
     bundle.setFavicon(settingsManifest.getFaviconUrl().get());
-    bundle.setJsBundle(getJsBundle());
+    bundle.addFooterScripts(viewUtils.makeJsModuleTag(viteService.jsUrl("admin_entry_point.ts")));;
+    bundle.addFooterScripts(viewUtils.makeJsTag(viteService.jsUrlFullPath("node_modules/@uswds/uswds/dist/js/uswds.min.js")));
+
+    // bundle.setJsBundle(getJsBundle());
     return bundle;
   }
 
