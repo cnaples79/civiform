@@ -65,6 +65,32 @@ export const init = (): void => {
       console.warn(`Failed to render map ${mapId}:`, error)
     }
   })
+  const errorMessages = document.querySelectorAll('.cf-applicant-question-errors');
+  // this query selector will get all errors, if there is an error on a question other than a map, it wouldnt make sense to then focus on the first map location. 
+  // We need to make sure that it is a map question. I think we can do this by checking the question-id of the error as that is unique per question. 
+  // But i dont know how we actually get the question id in typescript since its a thymeleaf variable.
+  if (errorMessages.length > 0){
+    for(let i = 0; i < errorMessages.length; i++){
+      const errorMessage = errorMessages[i]
+      const ariaId = errorMessage.id + "-aria"
+      const ariaLiveRegion = document.getElementById(ariaId)
+      if (ariaLiveRegion){
+        ariaLiveRegion.textContent = errorMessage.textContent
+        // / Clear the text after announcement to prevent navigation to it
+        setTimeout(() => {
+          ariaLiveRegion.textContent = ''
+        }, 1000)
+      }
+      const questionId = errorMessage.id.slice(0,-6)
+      console.log(questionId)
+      const mapLocationCount = document.querySelector(`[question-id="${questionId}"].${CF_LOCATION_COUNT}`) as HTMLElement
+      console.log(mapLocationCount)
+      if(mapLocationCount && i+1 == errorMessages.length){
+        mapLocationCount.focus()
+      }
+    }
+
+  }
 }
 
 const createMap = (mapId: string, geoJson: FeatureCollection) => {
